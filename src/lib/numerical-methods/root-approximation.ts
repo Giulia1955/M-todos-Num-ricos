@@ -1,7 +1,3 @@
-/**
- * Métodos Numéricos para Aproximação de Raízes
- * Implementação completa de métodos iterativos
- */
 
 export interface RootResult {
   root: number;
@@ -19,15 +15,19 @@ function roundValue(value: number, decimals: number): number {
 // Avaliar função a partir de string
 function evaluateFunction(funcStr: string, x: number): number {
   try {
-    // Substituir operadores comuns
     const cleanFunc = funcStr
       .replace(/\^/g, '**')
       .replace(/Math\./g, '')
       .replace(/\bx\b/g, `(${x})`);
     
-    // Usar Function para avaliar (mais seguro que eval)
     const func = new Function('x', `
-      const {sin, cos, tan, exp, log, sqrt, abs, pow} = Math;
+      const {
+        sin, cos, tan, exp, log, sqrt, abs, pow, // Funções
+        E, PI // Constantes
+      } = Math;
+      
+      const e = E; // Alias para 'e' minúsculo
+      
       return ${cleanFunc};
     `);
     

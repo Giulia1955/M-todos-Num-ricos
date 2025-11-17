@@ -1,8 +1,3 @@
-/**
- * Métodos Numéricos para Sistemas Lineares
- * Implementação completa de métodos diretos e iterativos
- */
-
 export interface MatrixResult {
   solution: number[];
   steps?: any[];
@@ -12,7 +7,6 @@ export interface MatrixResult {
   error?: string;
 }
 
-// Utilitários
 function copyMatrix(matrix: number[][]): number[][] {
   return matrix.map(row => [...row]);
 }
