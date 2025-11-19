@@ -26,7 +26,7 @@ function evaluateFunction(funcStr: string, x: number): number {
         E, PI // Constantes
       } = Math;
       
-      const e = E; // Alias para 'e' minúsculo
+      const e = E
       
       return ${cleanFunc};
     `);

@@ -42,7 +42,6 @@ export function gaussElimination(
   const steps: any[] = [];
 
   try {
-    // Eliminação progressiva
     for (let k = 0; k < n - 1; k++) {
       for (let i = k + 1; i < n; i++) {
         const factor = augmented[i][k] / augmented[k][k];
@@ -53,7 +52,7 @@ export function gaussElimination(
       steps.push({ step: k + 1, matrix: copyMatrix(augmented) });
     }
 
-    // Substituição regressiva
+    //estudar
     const x = new Array(n).fill(0);
     for (let i = n - 1; i >= 0; i--) {
       x[i] = augmented[i][n];
@@ -115,7 +114,6 @@ export function partialPivoting(
       steps.push({ step: k + 1, matrix: copyMatrix(augmented) });
     }
 
-    // Substituição regressiva
     const x = new Array(n).fill(0);
     for (let i = n - 1; i >= 0; i--) {
       x[i] = augmented[i][n];
@@ -154,7 +152,7 @@ export function completePivoting(
 
   try {
     for (let k = 0; k < n - 1; k++) {
-      // Encontrar o maior elemento em toda a submatriz
+      // Encontrar o maior elemento
       let maxRow = k, maxCol = k;
       for (let i = k; i < n; i++) {
         for (let j = k; j < n; j++) {
@@ -189,7 +187,6 @@ export function completePivoting(
       }
     }
 
-    // Substituição regressiva
     const x = new Array(n).fill(0);
     for (let i = n - 1; i >= 0; i--) {
       x[i] = augmented[i][n];
@@ -372,7 +369,7 @@ export function gaussJacobi(
       const xNew = new Array(n).fill(0);
 
       for (let i = 0; i < n; i++) {
-        xNew[i] = b[i];
+        xNew[i] = b[i]; 
         for (let j = 0; j < n; j++) {
           if (i !== j) {
             xNew[i] -= A[i][j] * x[j];
